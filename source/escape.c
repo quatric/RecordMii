@@ -123,10 +123,8 @@ void ESC_Feed(void)
 }
 
 /* These run in interrupt context: just raise a flag for the watchdog. */
-static void on_reset(u32 irq, void *ctx)
+static void on_reset(void)
 {
-	(void)irq;
-	(void)ctx;
 	want_exit = true;
 }
 

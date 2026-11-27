@@ -608,7 +608,7 @@ static void *srv_main(void *arg)
 	ip = net_gethostip();
 	for (tries = 0; ip == 0 && tries < 3; tries++) {
 		char a[16] = "", m[16] = "", g[16] = "";
-		if (if_config(a, m, g, true, 20) >= 0)
+		if (if_config(a, m, g, true) >= 0)
 			ip = net_gethostip();
 	}
 	if (ip == 0) {
