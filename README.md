@@ -235,3 +235,11 @@ against Dolphin's emulated Wii Speak implementation
 ## License
 
 Copyright (c) 2026 quatric.
+
+
+---
+
+## Contact
+
+- Email: quatricsoftware@gmail.com
+- Discord: https://discord.gg/GDsUqK498S
