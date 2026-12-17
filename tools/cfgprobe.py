@@ -27,9 +27,17 @@ def check(con, label, title=""):
     p = streamprobe.period(x, 1024)
     share = wsdbg.goertzel(y, 1000, rate)
     ok = not p and share > 0.2
-    print("%-18s %s, %d distinct, 1 kHz %.1f%%  %s" % (
-        title or label, "repeats every %d" % p if p else "moving", len(set(x)), 100 * share,
-        "OK" if ok else "<-- BROKEN"), flush=True)
+    print(
+        "%-18s %s, %d distinct, 1 kHz %.1f%%  %s"
+        % (
+            title or label,
+            "repeats every %d" % p if p else "moving",
+            len(set(x)),
+            100 * share,
+            "OK" if ok else "<-- BROKEN",
+        ),
+        flush=True,
+    )
 
 
 STEPS = [

@@ -20,7 +20,7 @@ def live(con):
     if not ok or not blob:
         return "no data"
     recs = wsdbg.parse_records(blob, info[0])
-    pkts = [r[2][i * 32:(i + 1) * 32] for r in recs if r[0] >= 0 for i in range(8)]
+    pkts = [r[2][i * 32 : (i + 1) * 32] for r in recs if r[0] >= 0 for i in range(8)]
     return "%d/%d distinct%s" % (len(set(pkts)), len(pkts), "  <-- MOVING" if len(set(pkts)) > 16 else "")
 
 

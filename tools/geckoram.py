@@ -22,7 +22,9 @@ class Gecko:
     def __init__(self, dev):
         self.fd = os.open(dev, os.O_RDWR | os.O_NOCTTY | os.O_NONBLOCK)
         a = termios.tcgetattr(self.fd)
-        a[0] = 0; a[1] = 0; a[3] = 0
+        a[0] = 0
+        a[1] = 0
+        a[3] = 0
         a[2] = termios.CS8 | termios.CREAD | termios.CLOCAL
         a[4] = a[5] = termios.B115200
         termios.tcsetattr(self.fd, termios.TCSANOW, a)
@@ -96,7 +98,7 @@ def main():
         n = int(args[2], 16) if len(args) > 2 else 0x40
         data = g.dump(a, a + n)
         for i in range(0, n, 16):
-            print("%08x  %s" % (a + i, data[i:i + 16].hex(" ")))
+            print("%08x  %s" % (a + i, data[i : i + 16].hex(" ")))
 
 
 if __name__ == "__main__":

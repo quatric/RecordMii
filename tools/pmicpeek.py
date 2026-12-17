@@ -29,13 +29,13 @@ def rd(g, a, n, tries=4):
 
 
 def u32(b, o):
-    return int.from_bytes(b[o:o + 4], "big")
+    return int.from_bytes(b[o : o + 4], "big")
 
 
 def sizes(b, n):
     out = []
     for i in range(n):
-        v = int.from_bytes(b[2 * i:2 * i + 2], "big")
+        v = int.from_bytes(b[2 * i : 2 * i + 2], "big")
         out.append("%2d/cc%X" % (v & 0xFFF, v >> 12))
     return " ".join(out)
 
@@ -67,8 +67,10 @@ def main():
                 for k in range(5):
                     t = rd(g, sz, 32)
                     data = rd(g, buf, 32)
-                    print("  sizes %s | data %s" % (sizes(t, npk) if t else "unstable",
-                                                    data[:16].hex(" ") if data else "unstable"))
+                    print(
+                        "  sizes %s | data %s"
+                        % (sizes(t, npk) if t else "unstable", data[:16].hex(" ") if data else "unstable")
+                    )
                     time.sleep(0.05)
 
     # Command packets: 0x9Axx, arg1, arg2, 0, seq -- scan the pointed-at areas.
@@ -79,7 +81,7 @@ def main():
             continue
         for i in range(0, len(area) - 10, 2):
             if area[i] == 0x9A and area[i + 1] < 0x40:
-                print("  %08x  %s" % ((p & ~0xFF) + i, area[i:i + 10].hex(" ")))
+                print("  %08x  %s" % ((p & ~0xFF) + i, area[i : i + 10].hex(" ")))
 
 
 if __name__ == "__main__":
