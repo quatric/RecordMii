@@ -7,9 +7,9 @@
 #include <stdio.h>
 
 typedef struct {
-	FILE *fp;
-	u32 sample_rate;
-	u32 samples;
+    FILE *fp;
+    u32 sample_rate;
+    u32 samples;
 } wav_t;
 
 /* Creates `path` and reserves the header; sizes are patched in by WAV_Close. */
