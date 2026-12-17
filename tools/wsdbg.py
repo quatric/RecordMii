@@ -50,7 +50,7 @@ class GeckoLink:
 
     def sendall(self, data):
         while data:
-            data = data[os.write(self.fd, data):]
+            data = data[os.write(self.fd, data) :]
 
     def close(self):
         os.close(self.fd)
@@ -131,7 +131,7 @@ def decode(recs, layout, little):
             continue
         if layout == "packed":
             n = ret if 0 <= ret <= len(data) else min(sum(sizes), len(data))
-            out += data[:n - (n & 1)]
+            out += data[: n - (n & 1)]
         elif layout == "slots":
             for i in range(PKTS):
                 n = min(sizes[i], PKTSIZE)
@@ -212,16 +212,29 @@ def describe_transfers(recs):
 def analyse(recs, rate, tone=None, outdir=None, tag="cap"):
     describe_transfers(recs)
     results = []
-    print("\n  %-7s %-3s %7s %8s %7s %6s %6s  %s" % ("layout", "end", "samples", "rms", "dc", "rough", "peak", "tone" if tone else ""))
+    print(
+        "\n  %-7s %-3s %7s %8s %7s %6s %6s  %s"
+        % ("layout", "end", "samples", "rms", "dc", "rough", "peak", "tone" if tone else "")
+    )
     for layout in ("slots", "packed", "half", "all"):
         for little in (False, True):
             x = decode(recs, layout, little)
             s = stats(x)
             t = goertzel(x, tone, rate) if tone else None
             results.append((layout, little, s, t, x))
-            print("  %-7s %-3s %7d %8.1f %7.1f %6.2f %6d  %s" % (
-                layout, "LE" if little else "BE", s["n"], s["rms"], s["dc"], s["rough"], s["peak"],
-                ("%5.1f%%" % (100 * t)) if t is not None else ""))
+            print(
+                "  %-7s %-3s %7d %8.1f %7.1f %6.2f %6d  %s"
+                % (
+                    layout,
+                    "LE" if little else "BE",
+                    s["n"],
+                    s["rms"],
+                    s["dc"],
+                    s["rough"],
+                    s["peak"],
+                    ("%5.1f%%" % (100 * t)) if t is not None else "",
+                )
+            )
             if outdir:
                 write_wav(os.path.join(outdir, "%s_%s_%s.wav" % (tag, layout, "le" if little else "be")), x, rate)
     return results
@@ -262,8 +275,10 @@ def do_pcm(con, ms, out, tone=None):
     s = stats(x)
     t = goertzel(x, tone, rate) if tone else None
     print("pcm: %s, %d Hz -> %s" % (st, rate, out))
-    print("  rms %.1f dc %.1f rough %.2f peak %d%s" % (s["rms"], s["dc"], s["rough"], s["peak"],
-          ("  tone %.1f%%" % (100 * t)) if t is not None else ""))
+    print(
+        "  rms %.1f dc %.1f rough %.2f peak %d%s"
+        % (s["rms"], s["dc"], s["rough"], s["peak"], ("  tone %.1f%%" % (100 * t)) if t is not None else "")
+    )
     return x, rate
 
 
@@ -285,8 +300,10 @@ def tonetest(con, hz, ms, vol, outdir):
     for (lay, le, sq, tq, _), (_, _, sl, tl, _) in zip(quiet, loud):
         gain = sl["rms"] / sq["rms"] if sq["rms"] else float("inf")
         score = (tl or 0) * (1 if sl["rough"] < 1.2 else 0.2)
-        print("  %-6s %s  tone share %5.1f%% (silence %5.1f%%)  rms x%.1f  rough %.2f" % (
-            lay, "LE" if le else "BE", 100 * (tl or 0), 100 * (tq or 0), gain, sl["rough"]))
+        print(
+            "  %-6s %s  tone share %5.1f%% (silence %5.1f%%)  rms x%.1f  rough %.2f"
+            % (lay, "LE" if le else "BE", 100 * (tl or 0), 100 * (tq or 0), gain, sl["rough"])
+        )
         if best is None or score > best[0]:
             best = (score, lay, le)
     print("\n  best match: layout=%s %s" % (best[1], "little-endian" if best[2] else "big-endian"))

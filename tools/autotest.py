@@ -103,23 +103,30 @@ def wiiload_gecko(dol):
     if not port:
         return False
     say("trying the USB Gecko on %s" % port)
-    r = subprocess.run(["wiiload", dol], env=dict(os.environ, WIILOAD=port),
-                       capture_output=True, text=True, timeout=300)
+    r = subprocess.run(
+        ["wiiload", dol], env=dict(os.environ, WIILOAD=port), capture_output=True, text=True, timeout=300
+    )
     return r.returncode == 0 and "failed" not in r.stdout + r.stderr
 
 
 def wiiload(host, dol, args=()):
     if host.startswith("/dev/"):
-        r = subprocess.run(["wiiload", dol], env=dict(os.environ, WIILOAD=host),
-                           capture_output=True, text=True, timeout=300)
+        r = subprocess.run(
+            ["wiiload", dol], env=dict(os.environ, WIILOAD=host), capture_output=True, text=True, timeout=300
+        )
         out = (r.stdout + r.stderr).replace("\r", "\n")
         return r.returncode == 0 and "failed" not in out
     for attempt in range(3):
         if not wait_port(host, HBC_PORT, 60):
             break
         time.sleep(1)  # the port opens a moment before the channel listens
-        r = subprocess.run(["wiiload", dol] + list(args), env=dict(os.environ, WIILOAD="tcp:" + host),
-                           capture_output=True, text=True, timeout=120)
+        r = subprocess.run(
+            ["wiiload", dol] + list(args),
+            env=dict(os.environ, WIILOAD="tcp:" + host),
+            capture_output=True,
+            text=True,
+            timeout=120,
+        )
         if r.returncode == 0 and "failed" not in r.stdout + r.stderr:
             return True
         say("wiiload attempt %d failed: %s" % (attempt + 1, (r.stdout + r.stderr).strip().splitlines()[-1:]))
@@ -127,8 +134,15 @@ def wiiload(host, dol, args=()):
     return wiiload_gecko(dol)
 
 
-BOOT_DONE = ("ready after", "never accepted", "Press HOME", "No microphone", "WS_Open failed",
-             "USB mic:", "UM_Start failed")
+BOOT_DONE = (
+    "ready after",
+    "never accepted",
+    "Press HOME",
+    "No microphone",
+    "WS_Open failed",
+    "USB mic:",
+    "UM_Start failed",
+)
 
 
 def wait_boot(con, secs):

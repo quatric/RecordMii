@@ -28,10 +28,19 @@ def check(con, label):
     sx, sy = wsdbg.stats(x), wsdbg.stats(y)
     p = streamprobe.period(x, 1024)
     share0, share = wsdbg.goertzel(x, 1000, rate), wsdbg.goertzel(y, 1000, rate)
-    print("    %d distinct, %s; rms %.1f -> %.1f, 1 kHz %.1f%% -> %.1f%%%s"
-          % (len(set(x)), "repeats every %d" % p if p else "NOT repeating  <-- MOVING",
-             sx["rms"], sy["rms"], 100 * share0, 100 * share,
-             "  <-- HEARD THE TONE" if share > 3 * share0 + 0.05 else ""), flush=True)
+    print(
+        "    %d distinct, %s; rms %.1f -> %.1f, 1 kHz %.1f%% -> %.1f%%%s"
+        % (
+            len(set(x)),
+            "repeats every %d" % p if p else "NOT repeating  <-- MOVING",
+            sx["rms"],
+            sy["rms"],
+            100 * share0,
+            100 * share,
+            "  <-- HEARD THE TONE" if share > 3 * share0 + 0.05 else "",
+        ),
+        flush=True,
+    )
 
 
 def reg(con, args):

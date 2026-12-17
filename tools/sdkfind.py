@@ -17,9 +17,15 @@ OD = "/opt/devkitpro/devkitPPC/bin/powerpc-eabi-objdump"
 INSN = re.compile(r"^\s*([0-9a-f]+):\s+((?:[0-9a-f]{2} ){3}[0-9a-f]{2})\s")
 RELOC = re.compile(r"^\s*([0-9a-f]+): (R_PPC_\S+)\s+(\S+)")
 FUNC = re.compile(r"^([0-9a-f]+) <([^>]+)>:$")
-MASKS = {"R_PPC_REL24": 0x03FFFFFC, "R_PPC_ADDR16_HA": 0xFFFF, "R_PPC_ADDR16_LO": 0xFFFF,
-         "R_PPC_ADDR16_HI": 0xFFFF, "R_PPC_EMB_SDA21": 0x001FFFFF, "R_PPC_REL14": 0xFFFC,
-         "R_PPC_ADDR32": 0xFFFFFFFF}
+MASKS = {
+    "R_PPC_REL24": 0x03FFFFFC,
+    "R_PPC_ADDR16_HA": 0xFFFF,
+    "R_PPC_ADDR16_LO": 0xFFFF,
+    "R_PPC_ADDR16_HI": 0xFFFF,
+    "R_PPC_EMB_SDA21": 0x001FFFFF,
+    "R_PPC_REL14": 0xFFFC,
+    "R_PPC_ADDR32": 0xFFFFFFFF,
+}
 
 
 def functions(lib):
@@ -83,7 +89,7 @@ def main():
             r = f["relocs"].get(off)
             if not r:
                 continue
-            word = int.from_bytes(data[hits[0] + off - f0: hits[0] + off - f0 + 4], "big")
+            word = int.from_bytes(data[hits[0] + off - f0 : hits[0] + off - f0 + 4], "big")
             kind, sym = r[0], r[1]
             if kind == "R_PPC_EMB_SDA21":
                 reg = (word >> 16) & 0x1F

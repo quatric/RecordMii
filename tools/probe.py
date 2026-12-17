@@ -54,7 +54,7 @@ def liveness(con):
     if not ok or not blob:
         return 0, 0, st
     recs = wsdbg.parse_records(blob, info[0])
-    pkts = [r[2][i * 32:(i + 1) * 32] for r in recs if r[0] >= 0 for i in range(8)]
+    pkts = [r[2][i * 32 : (i + 1) * 32] for r in recs if r[0] >= 0 for i in range(8)]
     return len(set(pkts)), len(pkts), st
 
 
@@ -131,12 +131,14 @@ def main():
     print("\n== steps ==")
     for label, cmds in STEPS:
         speak(label)
-        for c in ([cmds] if isinstance(cmds, str) else cmds or []):
+        for c in [cmds] if isinstance(cmds, str) else cmds or []:
             print("  > %-16s %s" % (c, con.cmd(c)[4]))
         time.sleep(2)
         distinct, total, st = liveness(con)
-        print("  %-28s distinct packets %d of %d  -> %s" % (
-            label, distinct, total, "LIVE" if total and distinct > total // 2 else "frozen"))
+        print(
+            "  %-28s distinct packets %d of %d  -> %s"
+            % (label, distinct, total, "LIVE" if total and distinct > total // 2 else "frozen")
+        )
         print("    sampler state %s" % con.cmd("reg 1 0 0 r")[4])
         time.sleep(2)
 
