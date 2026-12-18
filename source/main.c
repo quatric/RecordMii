@@ -594,6 +594,9 @@ static void open_wii_speak(void)
     }
 }
 
+/* Crash reports go here, only if the user presses A after a crash */
+#define CRASH_DSN "https://ba69207d5fa1e88cca8cd58f07ad0e73@o107347.ingest.us.sentry.io/4512624638033920"
+
 int main(int argc, char **argv)
 {
     s16 *pump;
@@ -665,6 +668,9 @@ int main(int argc, char **argv)
      * update installs to the card, so skip it without one. */
     if (sd_ok) {
         WIIUPDATE_SetAppPath(argc > 0 ? argv[0] : NULL);
+        /* After a crash, ask whether to send the report; nothing is sent unless A is pressed. */
+        WIIUPDATE_CrashInit("RecordMii", APP_VERSION, CRASH_DSN, NULL);
+        WIIUPDATE_CrashConsole(update_buttons);
         if (WIIUPDATE_CheckConsole("quatric", "RecordMii", APP_VERSION, update_buttons) == WIIUPDATE_UPDATED) {
             /* WPAD_Shutdown frees the Wii Remote state while the Bluetooth stack can
              * still deliver events for it, which crashes in libogc's __wpad_eventCB.
